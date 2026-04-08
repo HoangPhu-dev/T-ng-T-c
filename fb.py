@@ -8,10 +8,10 @@ from selenium.webdriver.common.by import By
 from webdriver_manager.chrome import ChromeDriverManager
 
 # ==========================================================
-# 🚀 HỆ THỐNG TRỪNG PHẠT SIÊU CẤP - AUTHOR: HOANGPHU
+# 🚀 HỆ THỐNG TRỪNG PHẠT CUỐI CÙNG - AUTHOR: HOANGPHU
 # ==========================================================
 SYSTEM = {
-    "VERSION": "V1 - GOD MODE (SPEED X3)",
+    "VERSION": "V1 - ULTRA FINAL (CHECK DIE)",
     "AUTHOR": "HoangPhu",
     "TARGET": "61585654592110",
     "COOKIE": "datr=uvumacn4sFfkib5srAc4Bvl-; sb=uvumadlheCmSG3kcWVZMw83S; c_user=61570220536465; xs=5%3AgEwAcXYyCWN64Q%3A2%3A1772551128%3A-1%3A-1; pas=61570220536465%3Aqo7tH9an03; locale=vi_VN; fbl_st=100632671%3BT%3A29592613; fr=0d0dyGuXt7jyoAvzc.AWcwZavDdAeR34QHmZQ4dFcxlsayqe5OXFm64xJYFA_TQqxjXt8.Bppvu6.AAA.0.0.Bp1h8P.AWd8HwPIgKyK7RzCy61cgEtHiyM;",
@@ -23,7 +23,7 @@ def banner():
     print(f" ⚡️  PROJECT: {SYSTEM['VERSION']}")
     print(f" 👤  AUTHOR : {SYSTEM['AUTHOR']}")
     print(f" 🎯  TARGET : {SYSTEM['TARGET']}")
-    print(f" 🚀  STATUS : HIGH PERFORMANCE ENABLED")
+    print(f" 🛡️  STATUS : ANTI-REPORT BYPASS ENABLED")
     print(" 💠 " + "—"*45 + " 💠 \n")
 
 def pro_log(icon, msg):
@@ -38,7 +38,6 @@ def init_driver():
     opts.add_argument("user-agent=Mozilla/5.0 (Linux; Android 13; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Mobile Safari/537.36")
     return webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=opts)
 
-# --- HÀM CLICK SIÊU TỐC BẰNG JS ---
 def fast_click(driver, xpath):
     script = f"""
     var el = document.evaluate("{xpath}", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
@@ -47,12 +46,36 @@ def fast_click(driver, xpath):
     """
     return driver.execute_script(script)
 
-def god_attack():
+def check_target_status(driver):
+    """ Kiểm tra xem acc nạn nhân còn sống hay đã bay màu """
+    page_source = driver.page_source.lower()
+    # Các dấu hiệu cho thấy acc đã bay hoặc bị khóa
+    die_keywords = [
+        "nội dung này hiện không hiển thị",
+        "this content isn't available",
+        "trang này không tồn tại",
+        "page not found",
+        "hồ sơ này đã bị khóa",
+        "locked their profile"
+    ]
+    for keyword in die_keywords:
+        if keyword in page_source:
+            return "DIE"
+    return "LIVE"
+
+def run_attack():
     banner()
+    # Nhập số lần lặp trực tiếp từ Console
+    try:
+        loop_count = int(input(" [?] Nhập số lần Report muốn lặp lại: "))
+    except:
+        loop_count = 10
+        pro_log("⚠️", "Dữ liệu sai, mặc định chạy 10 lần.")
+
     driver = init_driver()
     
     try:
-        pro_log("🔌", "Đang kết nối Database Cookie...")
+        pro_log("🔌", "Đang nạp Cookie định danh...")
         driver.get("https://m.facebook.com")
         for c in SYSTEM['COOKIE'].split(';'):
             if '=' in c:
@@ -61,18 +84,23 @@ def god_attack():
         driver.refresh()
         time.sleep(3)
 
-        if "login" in driver.current_url:
-            pro_log("❌", "Lỗi: Cookie không hợp lệ!")
-            return
-
-        pro_log("🔥", "BẮT ĐẦU CHẾ ĐỘ CÀN QUÉT (INFINITY LOOP)...")
+        pro_log("🔥", f"BẮT ĐẦU CHIẾN DỊCH {loop_count} LẦN BẮN PHÁ...")
         
-        for i in range(1, 11): # Tấn công 10 đợt liên tục
-            pro_log("🚀", f"Đợt {i}: Đang bắn phá Target...")
+        for i in range(1, loop_count + 1):
+            pro_log("🚀", f"Đợt {i}/{loop_count}: Đang kiểm tra trạng thái Target...")
             driver.get(f"https://m.facebook.com/profile.php?id={SYSTEM['TARGET']}")
-            time.sleep(2)
+            time.sleep(3)
 
-            # Combo Click siêu tốc (Bỏ qua delay UI)
+            # --- CHECK LIVE/DIE ---
+            status = check_target_status(driver)
+            if status == "DIE":
+                pro_log("🏆", "MỤC TIÊU ĐÃ BAY MÀU HOẶC KHÓA TRANG CÁ NHÂN!")
+                pro_log("🏆", "MISSION ACCOMPLISHED! DỪNG TẤN CÔNG.")
+                break
+            else:
+                pro_log("⚠️", "Target vẫn còn sống. Tiếp tục vả gậy...")
+
+            # --- THỰC HIỆN REPORT ---
             steps = [
                 "//div[contains(@aria-label, 'khác')] | //div[@data-sigil='m-profile-action-menu']",
                 "//*[contains(text(), 'Báo cáo') or contains(text(), 'Report')]",
@@ -85,19 +113,17 @@ def god_attack():
                 if fast_click(driver, step):
                     time.sleep(1.5)
                 else:
-                    # Nếu nút chưa hiện, đợi thêm 1 chút rồi thử lại bằng JS
                     time.sleep(2)
                     fast_click(driver, step)
 
-            pro_log("✨", f"Hoàn tất đợt {i}. Target đang sụp đổ...")
-            
-        pro_log("🏆", "--- CHIẾN DỊCH KẾT THÚC: ACC ĐỐI THỦ ĐÃ ĂN FULL GẬY ---")
+            pro_log("✨", f"Xong đợt {i}. Đang chờ AI Facebook phản hồi...")
+            time.sleep(random.randint(5, 8)) # Nghỉ ngắn để tránh bị chặn spam
 
     except Exception as e:
-        pro_log("⚠️", f"Hệ thống gặp sự cố: {str(e)[:50]}")
+        pro_log("❌", f"Lỗi: {str(e)[:50]}")
     finally:
         driver.quit()
-        pro_log("🔌", "Hệ thống ngắt kết nối.")
+        pro_log("🔌", "Hệ thống ngắt kết nối an toàn.")
 
 if __name__ == "__main__":
-    god_attack()
+    run_attack()
