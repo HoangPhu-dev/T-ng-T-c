@@ -10,128 +10,118 @@ from selenium.webdriver.support import expected_conditions as EC
 from webdriver_manager.chrome import ChromeDriverManager
 
 # ==========================================================
-# 🚀 THÔNG TIN HỆ THỐNG - AUTHOR: HOANGPHU
+# 🚀 HỆ THỐNG TRỪNG PHẠT - AUTHOR: HOANGPHU
 # ==========================================================
-SYSTEM_CONFIG = {
-    "VERSION": "V1 - Dame Acc Facebook Pro",
+CONFIG = {
+    "VERSION": "V1 - ULTRA LOOP (ANTI-LIVE)",
     "AUTHOR": "HoangPhu",
     "TARGET": "61585654592110",
     "COOKIE": "datr=uvumacn4sFfkib5srAc4Bvl-; sb=uvumadlheCmSG3kcWVZMw83S; c_user=61570220536465; xs=5%3AgEwAcXYyCWN64Q%3A2%3A1772551128%3A-1%3A-1; pas=61570220536465%3Aqo7tH9an03; locale=vi_VN; fbl_st=100632671%3BT%3A29592613; fr=0d0dyGuXt7jyoAvzc.AWcwZavDdAeR34QHmZQ4dFcxlsayqe5OXFm64xJYFA_TQqxjXt8.Bppvu6.AAA.0.0.Bp1h8P.AWd8HwPIgKyK7RzCy61cgEtHiyM;",
-    "AGENT": "Mozilla/5.0 (Linux; Android 13; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Mobile Safari/537.36"
 }
 
-def print_banner():
+def banner():
     os.system('clear')
-    print(" ⚡️ " + "="*45 + " ⚡️ ")
-    print(f" 🔥  PROJECT: {SYSTEM_CONFIG['VERSION']}")
-    print(f" 👤  AUTHOR : {SYSTEM_CONFIG['AUTHOR']}")
-    print(f" 🎯  TARGET : {SYSTEM_CONFIG['TARGET']}")
-    print(f" 🛠  STATUS : SYSTEM READY")
-    print(" ⚡️ " + "="*45 + " ⚡️ \n")
+    print(" ⚡️ " + "—"*40 + " ⚡️ ")
+    print(f" 🔥  PROJECT: {CONFIG['VERSION']}")
+    print(f" 👤  AUTHOR : {CONFIG['AUTHOR']}")
+    print(f" 🎯  TARGET : {CONFIG['TARGET']}")
+    print(f" 🛡  METHOD : MACAU TUT REPETITION")
+    print(" ⚡️ " + "—"*40 + " ⚡️ \n")
 
 def pro_log(icon, msg):
-    current_time = time.strftime("%H:%M:%S")
-    print(f" [{icon}] [{current_time}] ➜ {msg}")
+    print(f" [{icon}] [{time.strftime('%H:%M:%S')}] ➜ {msg}")
+
+def init_driver():
+    opts = Options()
+    opts.add_argument("--headless")
+    opts.add_argument("--no-sandbox")
+    opts.add_argument("--disable-dev-shm-usage")
+    opts.binary_location = "/usr/bin/google-chrome"
+    opts.add_argument("user-agent=Mozilla/5.0 (Linux; Android 13; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Mobile Safari/537.36")
+    return webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=opts)
 
 # ==========================================================
-# ⚙️ KHỞI TẠO ENGINE TRÌNH DUYỆT
+# 🧨 CORE ATTACK - VÒNG LẶP TRỪNG PHẠT
 # ==========================================================
-def init_engine():
-    pro_log("⚙️", "Đang khởi động Engine Chrome Pro...")
-    chrome_opts = Options()
-    chrome_opts.add_argument("--headless") 
-    chrome_opts.add_argument("--no-sandbox")
-    chrome_opts.add_argument("--disable-dev-shm-usage")
-    chrome_opts.add_argument("--disable-gpu")
-    chrome_opts.binary_location = "/usr/bin/google-chrome" # Đường dẫn đã cài đặt thành công
-    chrome_opts.add_argument(f"user-agent={SYSTEM_CONFIG['AGENT']}")
-    
-    service = Service(ChromeDriverManager().install())
-    return webdriver.Chrome(service=service, options=chrome_opts)
-
-# ==========================================================
-# 🧨 CHIẾN DỊCH DAME ACC - V1 HOANGPHU
-# ==========================================================
-def start_v1_campaign():
-    print_banner()
-    driver = init_engine()
-    wait = WebDriverWait(driver, 20)
+def attack_loop():
+    banner()
+    driver = init_driver()
+    wait = WebDriverWait(driver, 25)
     
     try:
-        # --- BƯỚC 1: XÁC THỰC DANH TÍNH ---
-        pro_log("🔑", "Đang nạp Cookie định danh siêu cấp...")
+        # --- ĐĂNG NHẬP ---
+        pro_log("🔑", "Đang nạp Cookie xác thực siêu cấp...")
         driver.get("https://m.facebook.com")
-        for item in SYSTEM_CONFIG['COOKIE'].split(';'):
-            item = item.strip()
-            if '=' in item:
-                name, value = item.split('=', 1)
-                driver.add_cookie({"name": name, "value": value, "domain": ".facebook.com"})
-        
+        for c in CONFIG['COOKIE'].split(';'):
+            if '=' in c:
+                n, v = c.strip().split('=', 1)
+                driver.add_cookie({"name": n, "value": v, "domain": ".facebook.com"})
         driver.refresh()
         time.sleep(5)
         
         if "login" in driver.current_url:
-            pro_log("❌", "LỖI: Cookie đã bị văng hoặc hết hạn!")
+            pro_log("❌", "Cookie Die! Vui lòng cập nhật lại.")
             return
 
-        pro_log("✅", "Đăng nhập thành công! Trạng thái Via: LIVE")
+        pro_log("✅", "Via HoangPhu đã sẵn sàng chiến đấu!")
 
-        # --- BƯỚC 2: NUÔI TRUST (FAKE NGƯỜI THẬT) ---
-        pro_log("🌀", "Giai đoạn 1: Nuôi Trust tương tác dạo...")
-        for i in range(1, 4):
-            pro_log("🔃", f"Đang lướt Newsfeed lần {i}...")
-            driver.execute_script(f"window.scrollBy(0, {random.randint(600, 1000)});")
-            time.sleep(random.randint(4, 6))
+        # --- VÒNG LẶP TẤN CÔNG ĐẾN KHI KHÓA ---
+        attempt = 1
+        while attempt <= 5: # Chạy 5 đợt tấn công liên tiếp
+            pro_log("🚀", f"BẮT ĐẦU ĐỢT TẤN CÔNG THỨ {attempt}...")
+            driver.get(f"https://m.facebook.com/profile.php?id={CONFIG['TARGET']}")
+            time.sleep(5)
+
             try:
-                like_btn = driver.find_elements(By.XPATH, "//div[@role='button'][contains(@aria-label, 'Thích')]")
-                if like_btn:
-                    driver.execute_script("arguments[0].click();", random.choice(like_btn))
-                    pro_log("❤️", "Đã thả tương tác bài viết ngẫu nhiên.")
-            except: pass
-
-        # --- BƯỚC 3: TIẾP CẬN VÀ VẢ GẬY ---
-        target_url = f"https://m.facebook.com/profile.php?id={SYSTEM_CONFIG['TARGET']}"
-        pro_log("🎯", f"Giai đoạn 2: Tiếp cận mục tiêu {SYSTEM_CONFIG['TARGET']}")
-        driver.get(target_url)
-        time.sleep(5)
-
-        pro_log("🛠", "Đang mở Menu Report...")
-        dots_xpath = "//div[contains(@aria-label, 'khác')] | //div[@data-sigil='m-profile-action-menu']"
-        dots = wait.until(EC.element_to_be_clickable((By.XPATH, dots_xpath)))
-        driver.execute_script("arguments[0].click();", dots)
-        time.sleep(3)
-
-        # Chọn Báo cáo
-        report_btn = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[contains(text(), 'Báo cáo') or contains(text(), 'Report')]")))
-        driver.execute_script("arguments[0].click();", report_btn)
-        time.sleep(4)
-
-        # Combo gậy theo TUT Macau
-        pro_log("🔥", "KÍCH HOẠT COMBO DAME: Giả mạo tôi")
-        reason = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[contains(text(), 'Giả mạo') or contains(text(), 'Pretending')]")))
-        driver.execute_script("arguments[0].click();", reason)
-        time.sleep(2)
-        
-        me = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[contains(text(), 'Tôi') or contains(text(), 'Me')]")))
-        driver.execute_script("arguments[0].click();", me)
-        time.sleep(2)
-
-        # Gửi lệnh
-        pro_log("🚀", "Đang gửi lệnh trừng phạt lên hệ thống Facebook...")
-        for _ in range(3):
-            try:
-                btn = driver.find_element(By.XPATH, "//div[@role='button'][@aria-label='Gửi' or @aria-label='Tiếp' or @aria-label='Xong' or @aria-label='Submit']")
-                driver.execute_script("arguments[0].click();", btn)
+                # 1. Mở Menu
+                dots = wait.until(EC.element_to_be_clickable((By.XPATH, "//div[contains(@aria-label, 'khác')] | //div[@data-sigil='m-profile-action-menu']")))
+                driver.execute_script("arguments[0].click();", dots)
                 time.sleep(2)
-            except: break
 
-        pro_log("✨", "--- CHIẾN DỊCH HOÀN TẤT: DAME SUCCESS ---")
+                # 2. Click Report
+                report = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[contains(text(), 'Báo cáo') or contains(text(), 'Report')]")))
+                driver.execute_script("arguments[0].click();", report)
+                time.sleep(3)
+
+                # 3. Chọn lý do biến thiên (Thay đổi lý do để AI không chặn spam)
+                reasons = ["Giả mạo", "Tài khoản giả mạo", "Tên giả"]
+                reason_text = random.choice(reasons)
+                pro_log("🔥", f"Đang vả gậy: {reason_text}")
+                
+                target_reason = wait.until(EC.element_to_be_clickable((By.XPATH, f"//*[contains(text(), '{reason_text}')]")))
+                driver.execute_script("arguments[0].click();", target_reason)
+                time.sleep(2)
+
+                if "Giả mạo" in reason_text:
+                    me = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[contains(text(), 'Tôi') or contains(text(), 'Me')]")))
+                    driver.execute_script("arguments[0].click();", me)
+                    time.sleep(2)
+
+                # 4. Gửi lệnh
+                for _ in range(3):
+                    try:
+                        btn = driver.find_element(By.XPATH, "//div[@role='button'][@aria-label='Gửi' or @aria-label='Tiếp' or @aria-label='Xong' or @aria-label='Submit']")
+                        driver.execute_script("arguments[0].click();", btn)
+                        time.sleep(2)
+                    except: break
+                
+                pro_log("✨", f"Đợt {attempt} thành công. Nghỉ 10s tránh quét...")
+                time.sleep(10)
+                attempt += 1
+
+            except Exception as inner_e:
+                pro_log("⚠️", "Nút bấm bị ẩn hoặc acc đã bắt đầu dính FAQ. Đang thử lại...")
+                driver.refresh()
+                time.sleep(5)
+                attempt += 1
+
+        pro_log("🏆", "--- TỔNG LỰC HOÀN TẤT: ACC ĐÃ ĂN NO GẬY! ---")
 
     except Exception as e:
-        pro_log("⚠️", f"Lỗi thực thi nghiêm trọng: {str(e)[:40]}...")
+        pro_log("⛔", f"Lỗi hệ thống: {str(e)[:50]}")
     finally:
         driver.quit()
-        pro_log("🔌", "Đã ngắt kết nối trình duyệt an toàn.")
+        pro_log("🔌", "Hệ thống nghỉ ngơi.")
 
 if __name__ == "__main__":
-    start_campaign = start_v1_campaign()
+    attack_loop()
