@@ -11,9 +11,9 @@ from webdriver_manager.chrome import ChromeDriverManager
 # 🚀 HỆ THỐNG TRỪNG PHẠT CUỐI CÙNG - AUTHOR: HOANGPHU
 # ==========================================================
 SYSTEM = {
-    "VERSION": "V1 - ULTRA FINAL (CHECK DIE)",
+    "VERSION": "V1 - TOOL DAME ACC FACEBOOK (HoangPhu)",
     "AUTHOR": "HoangPhu",
-    "TARGET": "61585654592110",
+    "TARGET": "FAQ",
     "COOKIE": "datr=uvumacn4sFfkib5srAc4Bvl-; sb=uvumadlheCmSG3kcWVZMw83S; c_user=61570220536465; xs=5%3AgEwAcXYyCWN64Q%3A2%3A1772551128%3A-1%3A-1; pas=61570220536465%3Aqo7tH9an03; locale=vi_VN; fbl_st=100632671%3BT%3A29592613; fr=0d0dyGuXt7jyoAvzc.AWcwZavDdAeR34QHmZQ4dFcxlsayqe5OXFm64xJYFA_TQqxjXt8.Bppvu6.AAA.0.0.Bp1h8P.AWd8HwPIgKyK7RzCy61cgEtHiyM;",
 }
 
